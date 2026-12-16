@@ -1,16 +1,45 @@
-# sarojava_app
+# 🍑 사로자바 복숭아 송품장 관리 앱 (Sarojava App)
 
-A new Flutter project.
+기존 수기 및 엑셀(Excel) 방식의 송품장 작성에 어려움을 겪는 농가 및 시니어 사용자를 위해 직관적이고 큰 화면으로 설계된 **복숭아 출하 송품장 작성·관리 애플리케이션**입니다.
 
-## Getting Started
 
-This project is a starting point for a Flutter application.
+## ✨ 주요 기능
 
-A few resources to get you started if this is your first Flutter project:
+### 1. 시니어 친화적 UI/UX
+* **고대비 & 큰 글씨 설계:** 가독성을 높인 큰 폰트(18~26pt)와 명확한 색상 대비를 적용했습니다.
+* **원터치 빠른 입력:** 자주 거래하는 수신처(`채과원 귀중`, `서울청과 귀중` 등)와 주요 품종(`황귀비`, `마도까`, `키라라`, `유명` 등)을 버튼 한 번으로 간편하게 입력할 수 있습니다.
+* **자동 합계 계산:** 품목별 수량(박스)과 단가를 입력하면 총 출하 수량과 총 금액이 실시간으로 자동 계산됩니다.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+### 2. 문서 출력 및 내보내기
+* **송품장 미리보기:** 실제 종이 송품장 양식 형태로 작성 내역, 농장 정보, 운송 기사 정보를 즉시 확인할 수 있습니다.
+* **종이 인쇄 (PDF 출력):** 한글 폰트(`나눔고딕`)가 적용된 A4 규격 PDF로 변환하여 시스템 프린터로 바로 인쇄할 수 있습니다.
+* **엑셀(`.xlsx`) 파일 저장:** 작성된 송품장 데이터를 표 형태의 엑셀 파일로 변환하여 원하는 경로에 저장할 수 있습니다.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 3. 서버 데이터 연동 (공식 발행)
+* 작성한 송품장 내역과 운송 정보를 로컬/백엔드 API 서버(`POST /api/invoices`)로 전송하여 출하 이력을 체계적으로 저장·관리합니다.
+
+
+## 🛠 기술 스택
+
+* **Frontend:** Flutter (Dart), Material 3
+* **Backend:** Node.js (`server.js`), REST API (`http`)
+* **주요 패키지:**
+  * `excel`: 출하 내역 `.xlsx` 엑셀 파일 생성
+  * `pdf` & `printing`: 한글 지원 송품장 PDF 렌더링 및 프린터 출력
+  * `file_picker`: 데스크톱 환경 파일 저장 경로 선택
+
+## 프로젝트 구조
+sarojava_app/
+├── lib/
+│   └── main.dart        # 홈 화면, 송품장 작성 폼, 미리보기 및 인쇄/엑셀 로직
+├── server.js            # 송품장 데이터 저장용 백엔드 서버
+├── pubspec.yaml         # Flutter 패키지 의존성 관리
+└── package.json         # Node.js 서버 의존성 관리
+
+
+## 🚀 실행 방법
+
+### 1. 백엔드 서버 실행
+```bash
+npm install
+node server.js
